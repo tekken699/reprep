@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Типы принтеров -->
+    <string-array name="printer_types">
+        <item>AUTO</item>
+        <item>ATOL</item>
+        <item>EPSON</item>
+        <item>ZEBRA</item>
+        <item>GENERIC</item>
+    </string-array>
+    
+    <!-- Языки принтеров -->
+    <string-array name="printer_languages">
+        <item>TSC</item>
+        <item>ESC/POS</item>
+        <item>ZPL</item>
+        <item>EPL</item>
+    </string-array>
+    
+		<string-array name="label_size_presets">
+        <item>58 мм (Чековая лента)</item>
+        <item>40x30 мм (Средняя этикетка)</item>
+        <item>30x20 мм (Маленькая этикетка)</item>
+    </string-array>
+		
+    <!-- Кодировки -->
+    <string-array name="encodings">
+        <item>CP866</item>
+        <item>CP1251</item>
+        <item>UTF-8</item>
+        <item>ISO-8859-5</item>
+				<item>GB2312</item>  <!-- КИТАЙСКАЯ -->
+				<item>GBK</item>     <!-- КИТАЙСКАЯ -->
+    </string-array>
+    
+    <!-- Шрифты TSC -->
+    <string-array name="fonts">
+        <item>TSS24.BF2</item>
+        <item>TSS20.BF2</item>
+        <item>TSS17.BF2</item>
+        <item>TSS14.BF2</item>
+        <item>TSS12.BF2</item>
+    </string-array>
+    
+    <!-- Кодовые страницы TSC -->
+    <string-array name="code_pages">
+        <item>17</item>
+        <item>1251</item>
+        <item>866</item>
+    </string-array>
+    
+    <!-- Режимы печати -->
+    <string-array name="print_modes">
+        <item>Bitmap</item>
+        <item>Text</item>
+    </string-array>
+    
+    <!-- Режимы принтера -->
+    <string-array name="printer_modes">
+        <item>Этикетки (TSC)</item>
+        <item>Чековая лента (ESC/POS)</item>
+    </string-array>
+</resources>

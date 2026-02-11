@@ -1,0 +1,61 @@
+package com.example.newproject;
+
+import java.io.ByteArrayOutputStream;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+
+public class EscPosPrinter {
+
+    /**
+     * Построить ESC/POS байты для печати текста.
+     * @param labelText текст этикетки
+     * @param encodingName имя кодировки: "CP866", "CP1251" или "UTF-8"
+     * @return массив байтов для отправки на принтер
+     */
+    public static byte[] buildEscPosBytes(String labelText, String encodingName) {
+        try {
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+            // ESC @ (инициализация)
+            out.write(new byte[]{0x1B, 0x40});
+
+            // Установим нормальный режим шрифта
+            out.write(new byte[]{0x1B, 0x21, 0x00});
+
+            // Выбор кодировки
+            Charset charset;
+            if (encodingName == null) {
+                charset = StandardCharsets.UTF_8;
+            } else {
+                try {
+                    charset = Charset.forName(encodingName);
+                } catch (Exception e) {
+                    // fallback
+                    charset = StandardCharsets.UTF_8;
+                }
+            }
+
+            // Преобразуем текст в байты выбранной кодировкой
+            byte[] textBytes = labelText.getBytes(charset);
+            out.write(textBytes);
+
+            // Переводы строки
+            out.write(new byte[]{0x0A, 0x0A});
+
+            // Команда обрезки (пример, зависит от модели принтера)
+            out.write(new byte[]{0x1D, 0x56, 0x00});
+
+            return out.toByteArray();
+        } catch (Exception e) {
+            // В случае ошибки возвращаем текст в UTF-8 как fallback
+            return labelText.getBytes(StandardCharsets.UTF_8);
+        }
+    }
+
+    /**
+     * Удобная перегрузка: по умолчанию пробуем CP866 (часто работает для кириллицы).
+     */
+    public static byte[] buildEscPosBytes(String labelText) {
+        return buildEscPosBytes(labelText, "CP866");
+    }
+}

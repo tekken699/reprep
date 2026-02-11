@@ -1,0 +1,676 @@
+package com.example.newproject;
+
+import android.app.AlertDialog;
+import android.app.PendingIntent;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.content.SharedPreferences;
+import android.content.res.AssetManager;
+import android.graphics.Bitmap;
+import android.hardware.usb.*;
+import android.os.Build;
+import android.os.Bundle;
+import android.text.InputType;
+import android.util.Log;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.inputmethod.InputMethodManager;
+import android.widget.*;
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.util.*;
+
+/**
+ * MainActivity — native UI:
+ * - список продуктов (RecyclerView)
+ * - категории (горизонтальные кнопки)
+ * - поиск
+ * - ручной ввод / редактирование сроков / история
+ * - настройки ширины/шрифта/режима печати и preview
+ * - печать через уже существующую логику (не меняет команды принтера)
+ *
+ * Требует: HistoryManager.java, LabelBuilderExtended.java, BitmapLabelGenerator.java, EscPosPrinter.java
+ * Поместите products.json и categories.json в assets/ (или адаптируйте загрузку).
+ */
+public class MainActivity extends AppCompatActivity {
+    private static final String TAG = "MainActivityFull";
+    private static final String ACTION_USB_PERMISSION = "com.example.newproject.USB_PERMISSION";
+
+    // SharedPreferences keys
+    private static final String PREFS = "label_prefs";
+    private static final String KEY_WIDTH_MM = "width_mm";
+    private static final String KEY_FONT_PX = "font_px";
+    private static final String KEY_MODE = "mode";
+
+    // UI
+    private RecyclerView rvProducts;
+    private EditText etSearch;
+    private LinearLayout llCategories;
+    private Button btnScan, btnConnect, btnDisconnect, btnHistory, btnManual;
+    private TextView tvPrinterStatus;
+    private SeekBar seekWidth, seekFont;
+    private TextView tvWidthValue, tvFontValue;
+    private Spinner spinnerMode;
+    private ImageView ivPreview;
+    private Button btnPreview;
+
+    // Data
+    private List<JSONObject> products = new ArrayList<>();
+    private List<JSONObject> categories = new ArrayList<>();
+    private Map<String, JSONObject> categoriesMap = new HashMap<>();
+    private List<JSONObject> filteredProducts = new ArrayList<>();
+
+    // USB / printing
+    private UsbManager usbManager;
+    private UsbDeviceConnection connection;
+    private UsbDevice targetDevice;
+    private UsbInterface claimedInterface;
+
+    // Helpers
+    private SharedPreferences prefs;
+    private HistoryManager historyManager;
+
+    // State
+    private boolean printerReady = false;
+    private String printerStatus = "unknown";
+    private String printerLastError = "";
+
+    // Adapter
+    private ProductAdapter adapter;
+
+    // Local shelf lives (key -> hours)
+    private Map<String, Integer> localShelfLives = new HashMap<>();
+
+    // For dialogs
+    private JSONObject editingProduct = null;
+
+    // BroadcastReceiver for USB permission/detach
+    private final BroadcastReceiver usbReceiver = new BroadcastReceiver() {
+        public void onReceive(Context context, Intent intent) {
+            String action = intent.getAction();
+            Log.i(TAG, "usbReceiver action=" + action);
+            if (ACTION_USB_PERMISSION.equals(action)) {
+                synchronized (this) {
+                    UsbDevice device = intent.getParcelableExtra(UsbManager.EXTRA_DEVICE);
+                    boolean granted = intent.getBooleanExtra(UsbManager.EXTRA_PERMISSION_GRANTED, false);
+                    Log.i(TAG, "Permission result for device: " + (device != null ? device.getDeviceName() : "null") + " granted=" + granted);
+                    if (granted && device != null) {
+                        openDevice(device);
+                    } else {
+                        tvPrinterStatus.setText("Permission denied");
+                    }
+                }
+            } else if (UsbManager.ACTION_USB_DEVICE_DETACHED.equals(action)) {
+                UsbDevice device = intent.getParcelableExtra(UsbManager.EXTRA_DEVICE);
+                if (device != null && targetDevice != null && device.getDeviceName().equals(targetDevice.getDeviceName())) {
+                    Log.i(TAG, "Device detached: " + device.getDeviceName());
+                    tvPrinterStatus.setText("Device detached");
+                    closeConnection();
+                }
+            }
+        }
+    };
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main); // предполагается, что layout содержит все нужные view
+
+        usbManager = (UsbManager) getSystemService(Context.USB_SERVICE);
+        prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
+        historyManager = new HistoryManager(this);
+
+        // UI bindings (IDs должны соответствовать activity_main.xml)
+        rvProducts = findViewById(R.id.rvProducts);
+        etSearch = findViewById(R.id.etSearch);
+        llCategories = findViewById(R.id.llCategories);
+        btnScan = findViewById(R.id.btnScan);
+        btnConnect = findViewById(R.id.btnConnect);
+        btnDisconnect = findViewById(R.id.btnDisconnect);
+        btnHistory = findViewById(R.id.btnHistory);
+        btnManual = findViewById(R.id.btnManual);
+        tvPrinterStatus = findViewById(R.id.tvPrinterStatus);
+
+        seekWidth = findViewById(R.id.seekWidth);
+        seekFont = findViewById(R.id.seekFont);
+        tvWidthValue = findViewById(R.id.tvWidthValue);
+        tvFontValue = findViewById(R.id.tvFontValue);
+        spinnerMode = findViewById(R.id.spinnerMode);
+        ivPreview = findViewById(R.id.ivPreview);
+        btnPreview = findViewById(R.id.btnPreview);
+
+        // RecyclerView
+        rvProducts.setLayoutManager(new LinearLayoutManager(this));
+        adapter = new ProductAdapter(filteredProducts);
+        rvProducts.setAdapter(adapter);
+
+        // Load categories and products from assets (products.json, categories.json)
+        loadCategoriesFromAssets();
+        loadProductsFromAssets();
+
+        // Build categories UI
+        buildCategoryChips();
+
+        // Search
+        etSearch.addTextChangedListener(new android.text.TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) { applyFilters(); }
+            @Override public void afterTextChanged(android.text.Editable s) {}
+        });
+
+        // SeekBars initial values
+        int widthMm = prefs.getInt(KEY_WIDTH_MM, 54);
+        int fontPx = prefs.getInt(KEY_FONT_PX, 28);
+        seekWidth.setProgress(widthMm);
+        seekFont.setProgress(fontPx);
+        tvWidthValue.setText(widthMm + " mm");
+        tvFontValue.setText(fontPx + " px");
+
+        seekWidth.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) { tvWidthValue.setText(Math.max(20, progress) + " mm"); }
+            @Override public void onStartTrackingTouch(SeekBar seekBar) {}
+            @Override public void onStopTrackingTouch(SeekBar seekBar) { prefs.edit().putInt(KEY_WIDTH_MM, Math.max(20, seekBar.getProgress())).apply(); }
+        });
+
+        seekFont.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) { tvFontValue.setText(Math.max(8, progress) + " px"); }
+            @Override public void onStartTrackingTouch(SeekBar seekBar) {}
+            @Override public void onStopTrackingTouch(SeekBar seekBar) { prefs.edit().putInt(KEY_FONT_PX, Math.max(8, seekBar.getProgress())).apply(); }
+        });
+
+        // Spinner mode
+        ArrayAdapter<CharSequence> adapterMode = ArrayAdapter.createFromResource(this, R.array.print_modes, android.R.layout.simple_spinner_item);
+        adapterMode.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinnerMode.setAdapter(adapterMode);
+        spinnerMode.setSelection(prefs.getString(KEY_MODE, "Bitmap").equals("Text") ? 1 : 0);
+        spinnerMode.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override public void onItemSelected(AdapterView<?> parent, View view, int position, long id) { prefs.edit().putString(KEY_MODE, (String) parent.getItemAtPosition(position)).apply(); }
+            @Override public void onNothingSelected(AdapterView<?> parent) {}
+        });
+
+        // Buttons
+        btnScan.setOnClickListener(v -> scanUsbDevices());
+        btnConnect.setOnClickListener(v -> {
+            // connect to first device if exists
+            List<UsbDevice> list = new ArrayList<>(usbManager.getDeviceList().values());
+            if (list.size() > 0) requestPermission(list.get(0));
+            else Toast.makeText(this, "Нет USB устройств", Toast.LENGTH_SHORT).show();
+        });
+        btnDisconnect.setOnClickListener(v -> { closeConnection(); tvPrinterStatus.setText("Disconnected"); });
+        btnHistory.setOnClickListener(v -> showHistoryDialog());
+        btnManual.setOnClickListener(v -> showManualInputDialog());
+        btnPreview.setOnClickListener(v -> generatePreview());
+
+        // Register receiver
+        IntentFilter filter = new IntentFilter(ACTION_USB_PERMISSION);
+        filter.addAction(UsbManager.ACTION_USB_DEVICE_DETACHED);
+        if (Build.VERSION.SDK_INT >= 34) registerReceiver(usbReceiver, filter, Context.RECEIVER_NOT_EXPORTED);
+        else registerReceiver(usbReceiver, filter);
+
+        // Load local shelf map from HistoryManager
+        try {
+            JSONObject map = historyManager.getLocalShelfMap();
+            Iterator<String> keys = map.keys();
+            while (keys.hasNext()) {
+                String k = keys.next();
+                localShelfLives.put(k, map.optInt(k, 0));
+            }
+        } catch (Exception e) {
+            Log.w(TAG, "load local shelf map", e);
+        }
+
+        // Initial filter
+        applyFilters();
+    }
+
+    // -------------------------
+    // Data loading
+    // -------------------------
+    private void loadCategoriesFromAssets() {
+        try {
+            String json = readAssetFile("categories.json");
+            JSONArray arr = new JSONArray(json);
+            categories.clear();
+            categoriesMap.clear();
+            for (int i = 0; i < arr.length(); i++) {
+                JSONObject o = arr.getJSONObject(i);
+                categories.add(o);
+                categoriesMap.put(String.valueOf(o.optString("id")), o);
+            }
+        } catch (Exception e) {
+            Log.e(TAG, "loadCategories error", e);
+        }
+    }
+
+    private void loadProductsFromAssets() {
+        try {
+            String json = readAssetFile("products.json");
+            JSONArray arr = new JSONArray(json);
+            products.clear();
+            for (int i = 0; i < arr.length(); i++) products.add(arr.getJSONObject(i));
+        } catch (Exception e) {
+            Log.e(TAG, "loadProducts error", e);
+        }
+    }
+
+    private String readAssetFile(String name) {
+        try {
+            AssetManager am = getAssets();
+            BufferedReader br = new BufferedReader(new InputStreamReader(am.open(name), "UTF-8"));
+            StringBuilder sb = new StringBuilder();
+            String line;
+            while ((line = br.readLine()) != null) sb.append(line).append('\n');
+            br.close();
+            return sb.toString();
+        } catch (Exception e) {
+            Log.e(TAG, "readAssetFile error", e);
+            return "[]";
+        }
+    }
+
+    // -------------------------
+    // UI helpers
+    // -------------------------
+    private void buildCategoryChips() {
+        llCategories.removeAllViews();
+        // "Все" chip
+        addCategoryChip("Все", null);
+        for (JSONObject cat : categories) {
+            String name = cat.optString("name", "—");
+            String id = cat.optString("id", "");
+            addCategoryChip(name, id);
+        }
+    }
+
+    private void addCategoryChip(String name, String id) {
+        Button btn = new Button(this);
+        btn.setText(name);
+        btn.setAllCaps(false);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.setMargins(8, 8, 8, 8);
+        btn.setLayoutParams(lp);
+        btn.setOnClickListener(v -> {
+            if (id == null) {
+                // all
+                applyFilters();
+            } else {
+                applyFiltersByCategory(id);
+            }
+        });
+        llCategories.addView(btn);
+    }
+
+    private void applyFilters() {
+        String q = etSearch.getText().toString().trim().toLowerCase();
+        filteredProducts.clear();
+        for (JSONObject p : products) {
+            String name = p.optString("name", "").toLowerCase();
+            if (name.contains(q)) filteredProducts.add(p);
+        }
+        adapter.notifyDataSetChanged();
+    }
+
+    private void applyFiltersByCategory(String categoryId) {
+        String q = etSearch.getText().toString().trim().toLowerCase();
+        filteredProducts.clear();
+        for (JSONObject p : products) {
+            String cat = p.optString("category", "");
+            String name = p.optString("name", "").toLowerCase();
+            if (String.valueOf(cat).equals(String.valueOf(categoryId)) && name.contains(q)) filteredProducts.add(p);
+        }
+        adapter.notifyDataSetChanged();
+    }
+
+    // -------------------------
+    // USB / printing helpers (kept logic, do not change printer commands)
+    // -------------------------
+    private void scanUsbDevices() {
+        tvPrinterStatus.setText("Scanning...");
+        if (usbManager == null) { tvPrinterStatus.setText("USB manager not available"); return; }
+        Map<String, UsbDevice> map = usbManager.getDeviceList();
+        if (map.isEmpty()) {
+            tvPrinterStatus.setText("No USB devices found");
+            return;
+        }
+        StringBuilder sb = new StringBuilder();
+        for (UsbDevice d : map.values()) {
+            sb.append(d.getDeviceName()).append(" ");
+        }
+        tvPrinterStatus.setText("Found devices: " + map.size());
+        Toast.makeText(this, "Found devices: " + map.size(), Toast.LENGTH_SHORT).show();
+    }
+
+	private void requestPermission(UsbDevice device) {
+			Intent intent = new Intent(ACTION_USB_PERMISSION);
+			// Явно указываем пакет, чтобы система доставила broadcast в наше приложение
+			intent.setPackage(getPackageName());
+
+			int flags = PendingIntent.FLAG_UPDATE_CURRENT;
+			// Для USB permission PendingIntent должен быть MUTABLE, чтобы система могла дописать extras
+			if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) { // API 31+
+					flags |= PendingIntent.FLAG_MUTABLE;
+			}
+
+			PendingIntent pi = PendingIntent.getBroadcast(this, 0, intent, flags);
+			usbManager.requestPermission(device, pi);
+			Log.i(TAG, "Requested permission for device: " + (device != null ? device.getDeviceName() : "null") + " pendingIntentFlags=" + flags);
+	}
+
+
+    private void openDevice(UsbDevice device) {
+        if (device == null) { tvPrinterStatus.setText("Device is null"); return; }
+        tvPrinterStatus.setText("Opening " + device.getDeviceName());
+
+        UsbInterface foundInterface = null;
+        UsbEndpoint endpointOut = null;
+        for (int i = 0; i < device.getInterfaceCount(); i++) {
+            UsbInterface intf = device.getInterface(i);
+            for (int j = 0; j < intf.getEndpointCount(); j++) {
+                UsbEndpoint ep = intf.getEndpoint(j);
+                if (ep.getDirection() == UsbConstants.USB_DIR_OUT) { foundInterface = intf; endpointOut = ep; break; }
+            }
+            if (foundInterface != null) break;
+        }
+
+        if (foundInterface == null || endpointOut == null) { tvPrinterStatus.setText("No OUT endpoint on device"); return; }
+
+        UsbDeviceConnection conn = usbManager.openDevice(device);
+        if (conn == null) { tvPrinterStatus.setText("Cannot open device (permission?)"); return; }
+
+        boolean claimed = conn.claimInterface(foundInterface, true);
+        if (!claimed) { tvPrinterStatus.setText("Cannot claim interface"); conn.close(); return; }
+
+        connection = conn;
+        claimedInterface = foundInterface;
+        targetDevice = device;
+        tvPrinterStatus.setText("Device opened: " + device.getDeviceName());
+        printerReady = true;
+    }
+
+    private void closeConnection() {
+        if (connection != null) {
+            try { if (claimedInterface != null) connection.releaseInterface(claimedInterface); } catch (Exception ignored) {}
+            try { connection.close(); } catch (Exception ignored) {}
+            connection = null;
+        }
+        claimedInterface = null;
+        targetDevice = null;
+        printerReady = false;
+    }
+
+    private UsbEndpoint findOutEndpoint(UsbInterface intf) {
+        if (intf == null) return null;
+        for (int i = 0; i < intf.getEndpointCount(); i++) {
+            UsbEndpoint ep = intf.getEndpoint(i);
+            if (ep.getDirection() == UsbConstants.USB_DIR_OUT) return ep;
+        }
+        return null;
+    }
+
+    // Safe sleep helper
+    private void sleepMs(long ms) {
+        try { Thread.sleep(ms); } catch (InterruptedException e) { Thread.currentThread().interrupt(); Log.w(TAG, "sleep interrupted", e); }
+    }
+
+    // -------------------------
+    // Printing entrypoint used by UI (keeps existing printer logic)
+    // -------------------------
+    private void printProduct(JSONObject product, int quantity) {
+        if (!printerReady || connection == null || claimedInterface == null) {
+            Toast.makeText(this, "Printer not ready", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        try {
+            String labelText = LabelBuilderExtended.buildLabelText(product);
+            int curWidthMm = prefs.getInt(KEY_WIDTH_MM, 54);
+            int curFontPx = prefs.getInt(KEY_FONT_PX, 28);
+            int widthPx = Math.round(203f * (curWidthMm / 25.4f));
+            Bitmap bmp = BitmapLabelGenerator.generateBitmap(labelText, curFontPx, widthPx, 0);
+            byte[] raster = BitmapLabelGenerator.bitmapToEscPosRaster(bmp, 140, false, true, (byte)0x00);
+
+            UsbEndpoint endpointOut = findOutEndpoint(claimedInterface);
+            if (endpointOut == null) { Toast.makeText(this, "No OUT endpoint", Toast.LENGTH_SHORT).show(); return; }
+
+            for (int q = 0; q < quantity; q++) {
+                int offset = 0;
+                int packetSize = endpointOut.getMaxPacketSize();
+                boolean ok = true;
+                while (offset < raster.length) {
+                    int len = Math.min(packetSize, raster.length - offset);
+                    byte[] chunk = Arrays.copyOfRange(raster, offset, offset + len);
+                    int sent = connection.bulkTransfer(endpointOut, chunk, len, 5000);
+                    if (sent < 0) {
+                        sleepMs(50);
+                        sent = connection.bulkTransfer(endpointOut, chunk, len, 5000);
+                        if (sent < 0) { ok = false; break; }
+                    }
+                    offset += len;
+                }
+                if (!ok) { Toast.makeText(this, "Print failed", Toast.LENGTH_SHORT).show(); return; }
+                // cut
+                byte[] cut = new byte[]{0x1D, 0x56, 0x00};
+                connection.bulkTransfer(endpointOut, cut, cut.length, 2000);
+            }
+
+            // add to history
+            JSONObject histItem = new JSONObject();
+            histItem.put("key", product.optString("id", "manual:" + product.optString("name")));
+            histItem.put("name", product.optString("name"));
+            histItem.put("nameLower", product.optString("name").toLowerCase());
+            histItem.put("categoryName", categoriesMap.get(product.optString("category", "")) != null ? categoriesMap.get(product.optString("category", "")).optString("name", "") : "");
+            histItem.put("notes", product.optString("notes", ""));
+            historyManager.addToHistory(histItem);
+
+            Toast.makeText(this, "Printed " + quantity + " labels", Toast.LENGTH_SHORT).show();
+        } catch (Exception e) {
+            Log.e(TAG, "printProduct error", e);
+            Toast.makeText(this, "Print error: " + e.getMessage(), Toast.LENGTH_LONG).show();
+        }
+    }
+
+    // -------------------------
+    // Dialogs: manual input, edit shelf, quantity, history
+    // -------------------------
+    private void showManualInputDialog() {
+        AlertDialog.Builder b = new AlertDialog.Builder(this);
+        b.setTitle("Ручной ввод продукта");
+        View v = LayoutInflater.from(this).inflate(R.layout.dialog_manual_input, null);
+        EditText etName = v.findViewById(R.id.etManualName);
+        EditText etShelf = v.findViewById(R.id.etManualShelf);
+        b.setView(v);
+        b.setNegativeButton("Отмена", null);
+        b.setPositiveButton("Печать", (dialog, which) -> {
+            String name = etName.getText().toString().trim();
+            String shelf = etShelf.getText().toString().trim();
+            if (name.isEmpty() || shelf.isEmpty()) { Toast.makeText(this, "Заполните поля", Toast.LENGTH_SHORT).show(); return; }
+            int hours = 0;
+            try { hours = Integer.parseInt(shelf); } catch (Exception ex) { Toast.makeText(this, "Неверный срок", Toast.LENGTH_SHORT).show(); return; }
+            JSONObject temp = new JSONObject();
+            try {
+                temp.put("id", JSONObject.NULL);
+                temp.put("name", name);
+                temp.put("shelfLifeHours", hours);
+                temp.put("originalText", shelf + " часов");
+                temp.put("category", "manual");
+                temp.put("notes", "");
+            } catch (Exception ignored) {}
+            // save local shelf
+            String key = "manual:" + name;
+            localShelfLives.put(key, hours);
+            try {
+                JSONObject map = historyManager.getLocalShelfMap();
+                map.put(key, hours);
+                historyManager.saveLocalShelfMap(map);
+            } catch (Exception ignored) {}
+            // ask quantity
+            showQuantityDialog(temp);
+        });
+        b.show();
+    }
+
+    private void showEditShelfDialog(JSONObject product) {
+        AlertDialog.Builder b = new AlertDialog.Builder(this);
+        b.setTitle("Редактировать срок");
+        final EditText input = new EditText(this);
+        input.setInputType(InputType.TYPE_CLASS_NUMBER);
+        String key = product.optString("id", "manual:" + product.optString("name"));
+        int cur = localShelfLives.containsKey(key) ? localShelfLives.get(key) : product.optInt("shelfLifeHours", 0);
+        input.setText(String.valueOf(cur));
+        b.setView(input);
+        b.setNegativeButton("Отмена", null);
+        b.setPositiveButton("Сохранить", (dialog, which) -> {
+            try {
+                int val = Integer.parseInt(input.getText().toString().trim());
+                localShelfLives.put(key, val);
+                JSONObject map = historyManager.getLocalShelfMap();
+                map.put(key, val);
+                historyManager.saveLocalShelfMap(map);
+                Toast.makeText(this, "Сохранено", Toast.LENGTH_SHORT).show();
+                adapter.notifyDataSetChanged();
+            } catch (Exception e) { Toast.makeText(this, "Ошибка", Toast.LENGTH_SHORT).show(); }
+        });
+        b.show();
+    }
+
+    private void showQuantityDialog(JSONObject product) {
+        AlertDialog.Builder b = new AlertDialog.Builder(this);
+        b.setTitle("Количество печати");
+        final EditText input = new EditText(this);
+        input.setInputType(InputType.TYPE_CLASS_NUMBER);
+        input.setText("1");
+        b.setView(input);
+        b.setNegativeButton("Отмена", null);
+        b.setPositiveButton("Печать", (dialog, which) -> {
+            try {
+                int q = Integer.parseInt(input.getText().toString().trim());
+                printProduct(product, Math.max(1, q));
+            } catch (Exception e) { Toast.makeText(this, "Неверное число", Toast.LENGTH_SHORT).show(); }
+        });
+        b.show();
+    }
+
+    private void showHistoryDialog() {
+        List<JSONObject> hist = historyManager.loadHistory();
+        List<String> names = new ArrayList<>();
+        for (JSONObject o : hist) names.add(o.optString("name", "—"));
+        AlertDialog.Builder b = new AlertDialog.Builder(this);
+        b.setTitle("История печати");
+        b.setItems(names.toArray(new String[0]), (dialog, which) -> {
+            JSONObject item = hist.get(which);
+            // build product-like object and open quantity dialog
+            JSONObject p = new JSONObject();
+            try {
+                p.put("id", item.optString("key", "manual:" + item.optString("name")));
+                p.put("name", item.optString("name"));
+                p.put("shelfLifeHours", localShelfLives.containsKey(item.optString("key")) ? localShelfLives.get(item.optString("key")) : 0);
+                p.put("originalText", "");
+                p.put("category", "");
+                p.put("notes", item.optString("notes", ""));
+            } catch (Exception ignored) {}
+            showQuantityDialog(p);
+        });
+        b.setNegativeButton("Закрыть", null);
+        b.show();
+    }
+
+    // -------------------------
+    // Preview generation
+    // -------------------------
+    private void generatePreview() {
+        try {
+            JSONObject sample = buildSampleItem();
+            String labelText = LabelBuilderExtended.buildLabelText(sample);
+            int curWidthMm = prefs.getInt(KEY_WIDTH_MM, 54);
+            int curFontPx = prefs.getInt(KEY_FONT_PX, 28);
+            int widthPx = Math.round(203f * (curWidthMm / 25.4f));
+            Bitmap bmp = BitmapLabelGenerator.generateBitmap(labelText, curFontPx, widthPx, 0);
+            ivPreview.setImageBitmap(bmp);
+            Toast.makeText(this, "Preview generated", Toast.LENGTH_SHORT).show();
+        } catch (Exception e) {
+            Log.e(TAG, "generatePreview error", e);
+            Toast.makeText(this, "Preview error", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    // -------------------------
+    // Adapter for products
+    // -------------------------
+    private class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.VH> {
+        private final List<JSONObject> list;
+        ProductAdapter(List<JSONObject> list) { this.list = list; }
+        @NonNull @Override public VH onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+            View v = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_product, parent, false);
+            return new VH(v);
+        }
+        @Override public void onBindViewHolder(@NonNull VH holder, int position) {
+            JSONObject p = list.get(position);
+            holder.bind(p);
+        }
+        @Override public int getItemCount() { return list.size(); }
+
+        class VH extends RecyclerView.ViewHolder {
+            TextView tvName, tvMeta, tvNotes;
+            Button btnPrint, btnEdit;
+            VH(View itemView) {
+                super(itemView);
+                tvName = itemView.findViewById(R.id.tvName);
+                tvMeta = itemView.findViewById(R.id.tvMeta);
+                tvNotes = itemView.findViewById(R.id.tvNotes);
+                btnPrint = itemView.findViewById(R.id.btnPrint);
+                btnEdit = itemView.findViewById(R.id.btnEdit);
+            }
+            void bind(JSONObject p) {
+                String name = p.optString("name", "—");
+                String catId = p.optString("category", "");
+                String catName = categoriesMap.containsKey(catId) ? categoriesMap.get(catId).optString("name", "") : "";
+                String key = p.optString("id", "manual:" + name);
+                int shelf = localShelfLives.containsKey(key) ? localShelfLives.get(key) : p.optInt("shelfLifeHours", 0);
+                tvName.setText(name);
+                tvMeta.setText((catName.isEmpty() ? "—" : catName) + " • " + shelf + " ч.");
+                String notes = p.optString("notes", "");
+                tvNotes.setText(notes.equals("-") ? "" : notes);
+                btnPrint.setOnClickListener(v -> showQuantityDialog(p));
+                btnEdit.setOnClickListener(v -> showEditShelfDialog(p));
+            }
+        }
+    }
+
+    // -------------------------
+    // Sample item
+    // -------------------------
+    private JSONObject buildSampleItem() {
+        try {
+            JSONObject item = new JSONObject();
+            item.put("id", 51);
+            item.put("name", "Куриная грудка в маринаде (сырая)");
+            item.put("shelfLifeHours", 24);
+            item.put("originalText", "24 часа");
+            item.put("category", "12");
+            item.put("notes", "+2 +4");
+            return item;
+        } catch (Exception e) {
+            return new JSONObject();
+        }
+    }
+
+    // -------------------------
+    // Lifecycle
+    // -------------------------
+    @Override protected void onDestroy() {
+        super.onDestroy();
+        try { unregisterReceiver(usbReceiver); } catch (Exception ignored) {}
+        closeConnection();
+    }
+}

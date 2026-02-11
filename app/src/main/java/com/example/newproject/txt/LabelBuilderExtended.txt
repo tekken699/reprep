@@ -1,0 +1,39 @@
+package com.example.newproject;
+
+import org.json.JSONObject;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
+import java.time.ZoneId;
+
+/**
+ * Расширенная логика формирования текста этикетки (порт из JS).
+ */
+public class LabelBuilderExtended {
+    private static final DateTimeFormatter DT_FORMAT = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
+
+    public static String normalize(String s) {
+        if (s == null) return "";
+        return s.trim().replace("\\", "/");
+    }
+
+    public static String buildLabelText(JSONObject itemJson) {
+        String name = normalize(itemJson.optString("name", "—"));
+        int shelfHours = itemJson.optInt("shelfLifeHours", 0);
+        String notes = itemJson.optString("notes", "").trim();
+        String category = itemJson.optString("category", "");
+
+        ZonedDateTime opened = ZonedDateTime.now(ZoneId.systemDefault());
+        ZonedDateTime expires = opened.plusHours(shelfHours);
+
+        String openedStr = opened.format(DT_FORMAT);
+        String expiresStr = expires.format(DT_FORMAT);
+
+        StringBuilder sb = new StringBuilder();
+        sb.append(name).append("\n");
+        sb.append("Категория: ").append(category).append("\n");
+        sb.append("Дата вскрытия: ").append(openedStr).append("\n");
+        sb.append("Годен до: ").append(expiresStr).append("\n");
+        if (!notes.isEmpty()) sb.append("Условия: ").append(notes).append("\n");
+        return sb.toString();
+    }
+}

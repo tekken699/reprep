@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">New Project</string>
+    <string name="action_settings">Настройки</string>
+
+    <string name="first_fragment_label">Первый экран</string>
+    <string name="second_fragment_label">Второй экран</string>
+    <string name="next">Далее</string>
+    <string name="previous">Назад</string>
+
+    <!-- UI -->
+    <string name="scan_usb">Сканировать USB</string>
+    <string name="connect">Подключить</string>
+    <string name="disconnect">Отключить</string>
+    <string name="history">История</string>
+    <string name="manual">Ручной ввод</string>
+    <string name="configure_label_size">Настроить размер этикетки</string>
+    <string name="printer_unknown">Принтер: неизвестен</string>
+    <string name="preview">Предпросмотр</string>
+    <string name="print">ПЕЧАТЬ</string>
+    <string name="edit_short">РЕД.</string>
+    <string name="edit_full">Редактировать</string>
+
+    <string name="dialog_label_size_title">Настройка размера этикетки</string>
+    <string name="label_width_mm">Ширина (мм)</string>
+    <string name="label_font_px">Размер шрифта (px)</string>
+    <string name="save">Сохранить</string>
+    <string name="cancel">Отмена</string>
+
+    <string name="manual_dialog_title">Ручной ввод продукта</string>
+    <string name="manual_name_hint">Название продукта</string>
+    <string name="manual_shelf_hint">Срок</string>
+
+    <string name="lorem_ipsum">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam in scelerisque sem. Mauris
+        volutpat, dolor id interdum ullamcorper, risus dolor egestas lectus, sit amet mattis purus
+        dui nec risus. Maecenas non sodales nisi, vel dictum dolor. Class aptent taciti sociosqu ad
+        litora torquent per conubia nostra, per inceptos himenaeos. Suspendisse blandit eleifend
+        diam, vel rutrum tellus vulputate quis. Aliquam eget libero aliquet, imperdiet nisl a,
+        ornare ex. Sed rhoncus est ut libero porta lobortis. Fusce in dictum tellus.
+    </string>
+</resources>

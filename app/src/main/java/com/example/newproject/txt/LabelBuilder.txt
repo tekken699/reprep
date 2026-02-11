@@ -1,0 +1,51 @@
+package com.example.newproject;
+
+import org.json.JSONObject;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
+import java.time.ZoneId;
+
+public class LabelBuilder {
+    private static final DateTimeFormatter DT_FORMAT = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
+
+    /**
+     * Формирует текст этикетки:
+     * Наименование
+     * Дата вскрытия
+     * Годен до
+     * Условия хранения
+     */
+    public static String buildLabelText(JSONObject itemJson) {
+        String name = itemJson.optString("name", "—");
+        int shelfHours = itemJson.optInt("shelfLifeHours", 0);
+        String notes = itemJson.optString("notes", "").trim();
+
+        ZonedDateTime opened = ZonedDateTime.now(ZoneId.systemDefault());
+        ZonedDateTime expires = opened.plusHours(shelfHours);
+
+        String openedStr = opened.format(DT_FORMAT);
+        String expiresStr = expires.format(DT_FORMAT);
+        String storage = parseStorageFromNotes(notes);
+
+        StringBuilder sb = new StringBuilder();
+        sb.append("Наименование: ").append(name).append("\n");
+        sb.append("Дата вскрытия: ").append(openedStr).append("\n");
+        sb.append("Годен до: ").append(expiresStr).append("\n");
+        sb.append("Условия хранения: ").append(storage).append("\n");
+        return sb.toString();
+    }
+
+    // Простая логика извлечения условий хранения из notes
+    private static String parseStorageFromNotes(String notes) {
+        if (notes == null || notes.isEmpty()) return "Не указаны";
+        if (notes.matches(".*\\+?\\d+\\s*\\+?\\d+.*")) {
+            String[] parts = notes.replaceAll("[^0-9\\s\\-\\.]", " ").trim().split("\\s+");
+            if (parts.length >= 2) return "от +" + parts[0] + "°C до +" + parts[1] + "°C";
+        }
+        if (notes.matches(".*-?\\d+\\s*\\.\\.\\s*-?\\d+.*")) {
+            String[] parts = notes.replaceAll("[^0-9\\-\\.]", " ").trim().split("\\s+");
+            if (parts.length >= 2) return "от " + parts[0] + "°C до " + parts[1] + "°C";
+        }
+        return notes;
+    }
+}

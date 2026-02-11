@@ -1,0 +1,2906 @@
+[
+  {
+    "id": 27,
+    "name": "Яйцо кур отварное",
+    "shelfLifeHours": 36,
+    "originalText": "36 часов",
+    "category": "19",
+    "notes": "-"
+  },
+  {
+    "id": 28,
+    "name": "Яйцо перепел отварное",
+    "shelfLifeHours": 36,
+    "originalText": "36 часов",
+    "category": "19",
+    "notes": "-"
+  },
+  {
+    "id": 29,
+    "name": "Яйцо кур отчищенное",
+    "shelfLifeHours": 12,
+    "originalText": "12 часав",
+    "category": "19",
+    "notes": "-"
+  },
+  {
+    "id": 30,
+    "name": "Яйцо перепел отчищенное",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "19",
+    "notes": "-"
+  },
+  {
+    "id": 47,
+    "name": "Кур филе на дефростации",
+    "shelfLifeHours": 24,
+    "originalText": "24 часа",
+    "category": "1",
+    "notes": "+2 +4"
+  },
+  {
+    "id": 48,
+    "name": "Кур филе охлажденное",
+    "shelfLifeHours": 24,
+    "originalText": "24 часа",
+    "category": "1",
+    "notes": "-"
+  },
+  {
+    "id": 50,
+    "name": "Кур филе запеченное",
+    "shelfLifeHours": 48,
+    "originalText": "48 часов",
+    "category": "1",
+    "notes": "-"
+  },
+  {
+    "id": 51,
+    "name": "Кур грудка в маринаде",
+    "shelfLifeHours": 24,
+    "originalText": "24 часа",
+    "category": "1",
+    "notes": "-"
+  },
+  {
+    "id": 52,
+    "name": "Отварная говядина",
+    "shelfLifeHours": 48,
+    "originalText": "48 часов",
+    "category": "1",
+    "notes": "-"
+  },
+	{
+	"id": 55,
+	"name": "Соус Итальянский",
+	"shelfLifeHours": 36,
+	"originalText": "36 часов ",
+	"category": "3",
+	"notes": "+4 +6"
+	},
+	{
+	"id": 57,
+	"name": "Соус Цезарь",
+	"shelfLifeHours": 24,
+	"originalText": "24 часа",
+	"category": "3",
+	"notes": "+4 +6"
+	},
+	{
+	"id": 58,
+	"name": "Сливочный соус 50/50",
+	"shelfLifeHours": 48,
+	"originalText": "48 часов",
+	"category": "3",
+	"notes": "+4 +6"
+	},
+	{
+	"id": 59,
+	"name": "Соус Горчичный",
+	"shelfLifeHours": 48,
+	"originalText": "48 часов",
+	"category": "3",
+	"notes": "+4 +6"
+	},
+	{
+	"id": 60,
+	"name": "Медовая заправка",
+	"shelfLifeHours": 48,
+	"originalText": "48 часов",
+	"category": "3",
+	"notes": "+4 +6"
+	},
+	{
+	"id": 61,
+	"name": "Соус мёд-горчица",
+	"shelfLifeHours": 48,
+	"originalText": "48 часов",
+	"category": "3",
+	"notes": "+4 +6"
+	},
+	{
+	"id": 62,
+	"name": "Соус Сэндвич Чиабатта",
+	"shelfLifeHours": 24,
+	"originalText": "24 часа",
+	"category": "3",
+	"notes": "+4 +6"
+	},
+	{
+	"id": 63,
+	"name": "Соус с вялеными томатами",
+	"shelfLifeHours": 48,
+	"originalText": "48 часов",
+	"category": "3",
+	"notes": "+4 +6"
+	},
+	{
+	"id": 64,
+	"name": "Соус Мини-пицца",
+	"shelfLifeHours": 12,
+	"originalText": "12 часов",
+	"category": "3",
+	"notes": "+4 +6"
+	},
+	{
+	"id": 65,
+	"name": "Соус для сэндвича с тунцом",
+	"shelfLifeHours": 12,
+	"originalText": "12 часов",
+	"category": "3",
+	"notes": "+4 +6"
+	},
+	{
+	"id": 66,
+	"name": "Соус белый для пиццы",
+	"shelfLifeHours": 24,
+	"originalText": "24 часа",
+	"category": "3",
+	"notes": "+4 +6"
+	},
+	{
+	"id": 68,
+	"name": "Соус сливочный",
+	"shelfLifeHours": 36,
+	"originalText": "36 часов",
+	"category": "3",
+	"notes": "+4 +6"
+	},
+	{
+	"id": 69,
+	"name": "Соус песто",
+	"shelfLifeHours": 36,
+	"originalText": "36 часов",
+	"category": "3",
+	"notes": "+4 +6"
+	},
+	{
+	"id": 72,
+	"name": "Соус Сливочный",
+	"shelfLifeHours": 24,
+	"originalText": "24 часа",
+	"category": "3",
+	"notes": "+4 +6"
+	},
+	{
+	"id": 73,
+	"name": "Томатный соус",
+	"shelfLifeHours": 48,
+	"originalText": "48 часов",
+	"category": "3",
+	"notes": "+4 +6"
+	},
+	{
+	"id": 74,
+	"name": "Соус перечный",
+	"shelfLifeHours": 48,
+	"originalText": "48 часов",
+	"category": "3",
+	"notes": "+4 +6"
+	},
+	{
+	"id": 75,
+	"name": "Соус тартар",
+	"shelfLifeHours": 24,
+	"originalText": "24 часа",
+	"category": "3",
+	"notes": "+4 +6"
+	},
+	{
+	"id": 76,
+	"name": "Соус чесночный",
+	"shelfLifeHours": 12,
+	"originalText": "12 часов",
+	"category": "3",
+	"notes": "+4 +6"
+	},
+	{
+	"id": 77,
+	"name": "Соус шаверма",
+	"shelfLifeHours": 12,
+	"originalText": "12 часов",
+	"category": "3",
+	"notes": "+4 +6"
+	},
+	{
+	"id": 78,
+	"name": "Маринад для кур филе",
+	"shelfLifeHours": 72,
+	"originalText": "72 часа",
+	"category": "3",
+	"notes": "+4 +6"
+	},
+	{
+	"id": 79,
+	"name": "Чесночное масло",
+	"shelfLifeHours": 48,
+	"originalText": "48 часов",
+	"category": "3",
+	"notes": "+4 +6"
+	},
+  {
+    "id": 80,
+    "name": "Ветчина",
+    "shelfLifeHours": 72,
+    "originalText": "3 суток",
+    "category": "1",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 81,
+    "name": "Сервелат",
+    "shelfLifeHours": 72,
+    "originalText": "3 суток",
+    "category": "1",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 82,
+    "name": "Буженина",
+    "shelfLifeHours": 72,
+    "originalText": "3 суток",
+    "category": "1",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 83,
+    "name": "Куриная грудка (покупная)",
+    "shelfLifeHours": 72,
+    "originalText": "3 суток",
+    "category": "1",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 84,
+    "name": "Бекон в/к",
+    "shelfLifeHours": 72,
+    "originalText": "3 суток",
+    "category": "1",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 85,
+    "name": "Пепперони",
+    "shelfLifeHours": 72,
+    "originalText": "3 суток",
+    "category": "1",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 86,
+    "name": "Филе лосося х/к",
+    "shelfLifeHours": 24,
+    "originalText": "24 часа",
+    "category": "20",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 87,
+    "name": "Тунец консер в масле",
+    "shelfLifeHours": 24,
+    "originalText": "24 часа",
+    "category": "20",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 88,
+    "name": "Горбуша консерв",
+    "shelfLifeHours": 24,
+    "originalText": "24 часа",
+    "category": "20",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 89,
+    "name": "Крабовые палочки",
+    "shelfLifeHours": 24,
+    "originalText": "24 часа",
+    "category": "20",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 90,
+    "name": "Сельдь",
+    "shelfLifeHours": 24,
+    "originalText": "24 часа",
+    "category": "20",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 91,
+    "name": "Сыр моцарелла в рассоле",
+    "shelfLifeHours": 120,
+    "originalText": "5 суток ",
+    "category": "19",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 92,
+    "name": "Сыр моцарелла-пицца",
+    "shelfLifeHours": 120,
+    "originalText": "5 суток",
+    "category": "19",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 93,
+    "name": "Сыр чеддер",
+    "shelfLifeHours": 120,
+    "originalText": "5 суток",
+    "category": "19",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 94,
+    "name": "Сыр сиртаки/фета",
+    "shelfLifeHours": 72,
+    "originalText": "3 суток",
+    "category": "19",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 95,
+    "name": "Сыр сливочный",
+    "shelfLifeHours": 240,
+    "originalText": "10 суток",
+    "category": "19",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 96,
+    "name": "Сыр плавленый Хохланд",
+    "shelfLifeHours": 120,
+    "originalText": "5 суток",
+    "category": "19",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 97,
+    "name": "Сыр гауда",
+    "shelfLifeHours": 120,
+    "originalText": "5 суток",
+    "category": "19",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 98,
+    "name": "Сыр горгонзола",
+    "shelfLifeHours": 120,
+    "originalText": "5 суток",
+    "category": "19",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 99,
+    "name": "Сыр российский",
+    "shelfLifeHours": 120,
+    "originalText": "5 суток",
+    "category": "19",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 100,
+    "name": "Сыр Пармезан",
+    "shelfLifeHours": 120,
+    "originalText": "5 суток",
+    "category": "19",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 101,
+    "name": "Сыр Грано Падано",
+    "shelfLifeHours": 120,
+    "originalText": "5 суток",
+    "category": "19",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 102,
+    "name": "Творог",
+    "shelfLifeHours": 72,
+    "originalText": "3 суток",
+    "category": "19",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 103,
+    "name": "Молоко",
+    "shelfLifeHours": 36,
+    "originalText": "36 часов",
+    "category": "19",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 104,
+    "name": "Сметана",
+    "shelfLifeHours": 24,
+    "originalText": "24 часа",
+    "category": "19",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 105,
+    "name": "Сметана",
+    "shelfLifeHours": 72,
+    "originalText": "3 суток",
+    "category": "19",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 106,
+    "name": "Молоко сгущенное",
+    "shelfLifeHours": 120,
+    "originalText": "5 суток",
+    "category": "19",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 107,
+    "name": "Сливки",
+    "shelfLifeHours": 36,
+    "originalText": "36 часов",
+    "category": "19",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 108,
+    "name": "Масло сливочное",
+    "shelfLifeHours": 240,
+    "originalText": "10 суток",
+    "category": "19",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 109,
+    "name": "Яйцо кур мытое",
+    "shelfLifeHours": 168,
+    "originalText": "7 суток",
+    "category": "19",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 110,
+    "name": "Яйцо перепел мытое",
+    "shelfLifeHours": 168,
+    "originalText": "7 суток",
+    "category": "19",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 111,
+    "name": "Меланж жидкий",
+    "shelfLifeHours": 24,
+    "originalText": "24 часа",
+    "category": "19",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 112,
+    "name": "Кефир",
+    "shelfLifeHours": 24,
+    "originalText": "24 часа",
+    "category": "19",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 113,
+    "name": "Миндальная паста",
+    "shelfLifeHours": 48,
+    "originalText": "48 часов",
+    "category": "21",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 114,
+    "name": "Кокосовая стружка",
+    "shelfLifeHours": 720,
+    "originalText": "30 суток",
+    "category": "21",
+    "notes": "-"
+  },
+  {
+    "id": 115,
+    "name": "Сахарный сироп(перетаренный)",
+    "shelfLifeHours": 24,
+    "originalText": "1 бизнес-день",
+    "category": "21",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 116,
+    "name": "Кленовый сироп",
+    "shelfLifeHours": 72,
+    "originalText": "72 часа",
+    "category": "21",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 117,
+    "name": "Сансет Глейз",
+    "shelfLifeHours": 72,
+    "originalText": "3 суток",
+    "category": "21",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 118,
+    "name": "Сансет Глейз (перетаренный)",
+    "shelfLifeHours": 24,
+    "originalText": "1 бизнес-день",
+    "category": "21",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 119,
+    "name": "Малиновый конфитюр",
+    "shelfLifeHours": 720,
+    "originalText": "30 суток",
+    "category": "21",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 120,
+    "name": "Кондитерский гель",
+    "shelfLifeHours": 720,
+    "originalText": "30 суток",
+    "category": "21",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 121,
+    "name": "Шоколад Каллебаут",
+    "shelfLifeHours": 2160,
+    "originalText": "3 месяца",
+    "category": "21",
+    "notes": "-"
+  },
+  {
+    "id": 122,
+    "name": "Горошек консерв",
+    "shelfLifeHours": 24,
+    "originalText": "24 часа",
+    "category": "22",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 123,
+    "name": "Маслины/оливки консерв",
+    "shelfLifeHours": 168,
+    "originalText": "7 суток",
+    "category": "22",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 124,
+    "name": "Кукуруза консерв",
+    "shelfLifeHours": 24,
+    "originalText": "24 часа",
+    "category": "22",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 125,
+    "name": "Персики консерв",
+    "shelfLifeHours": 72,
+    "originalText": "72 часа",
+    "category": "22",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 126,
+    "name": "Томатная паста",
+    "shelfLifeHours": 120,
+    "originalText": "5 суток",
+    "category": "22",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 127,
+    "name": "Томаты в с/с",
+    "shelfLifeHours": 24,
+    "originalText": "24 часа",
+    "category": "22",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 128,
+    "name": "Томаты вяленые",
+    "shelfLifeHours": 120,
+    "originalText": "5 суток",
+    "category": "22",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 129,
+    "name": "Болгарский перец запечённый",
+    "shelfLifeHours": 24,
+    "originalText": "24 часа",
+    "category": "22",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 130,
+    "name": "Квас",
+    "shelfLifeHours": 24,
+    "originalText": "24 часа",
+    "category": "22",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 131,
+    "name": "Огурец маринованный",
+    "shelfLifeHours": 72,
+    "originalText": "72 часа ",
+    "category": "22",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 132,
+    "name": "Огурец маринованный(нарезка)",
+    "shelfLifeHours": 48,
+    "originalText": "48 часов",
+    "category": "22",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 133,
+    "name": "Ананас консерв",
+    "shelfLifeHours": 48,
+    "originalText": "48 часов",
+    "category": "22",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 134,
+    "name": "Манго консерв",
+    "shelfLifeHours": 48,
+    "originalText": "48 часов",
+    "category": "22",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 135,
+    "name": "Клубника консерв",
+    "shelfLifeHours": 48,
+    "originalText": "48 часов",
+    "category": "22",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 136,
+    "name": "Груша консерв",
+    "shelfLifeHours": 48,
+    "originalText": "48 часов",
+    "category": "22",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 137,
+    "name": "Уксус",
+    "shelfLifeHours": 2160,
+    "originalText": "3 месяца",
+    "category": "23",
+    "notes": ""
+  },
+  {
+    "id": 138,
+    "name": "Бульон кур концентрат",
+    "shelfLifeHours": 2160,
+    "originalText": "3 месяца",
+    "category": "23",
+    "notes": ""
+  },
+  {
+    "id": 139,
+    "name": "Масло оливковое",
+    "shelfLifeHours": 1440,
+    "originalText": "60 суток",
+    "category": "23",
+    "notes": ""
+  },
+  {
+    "id": 140,
+    "name": "Соус Терияки",
+    "shelfLifeHours": 720,
+    "originalText": "30 суток",
+    "category": "23",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 141,
+    "name": "Горчица",
+    "shelfLifeHours": 720,
+    "originalText": "30 суток",
+    "category": "23",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 142,
+    "name": "Хрен",
+    "shelfLifeHours": 720,
+    "originalText": "30 суток",
+    "category": "23",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 143,
+    "name": "Соус Барбекю",
+    "shelfLifeHours": 720,
+    "originalText": "30 суток",
+    "category": "23",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 144,
+    "name": "Кетчуп",
+    "shelfLifeHours": 720,
+    "originalText": "30 суток",
+    "category": "23",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 145,
+    "name": "Соус соевый",
+    "shelfLifeHours": 720,
+    "originalText": "30 суток",
+    "category": "23",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 146,
+    "name": "Соус Бальзамический",
+    "shelfLifeHours": 720,
+    "originalText": "30 суток",
+    "category": "23",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 147,
+    "name": "Соус Сальса",
+    "shelfLifeHours": 720,
+    "originalText": "30 суток",
+    "category": "23",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 148,
+    "name": "Соус Гамбургер",
+    "shelfLifeHours": 720,
+    "originalText": "3 суток",
+    "category": "23",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 149,
+    "name": "Соус Бургер",
+    "shelfLifeHours": 720,
+    "originalText": "3 суток",
+    "category": "23",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 150,
+    "name": "Соус Сырный",
+    "shelfLifeHours": 720,
+    "originalText": "3 суток",
+    "category": "23",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 151,
+    "name": "Масло растительное",
+    "shelfLifeHours": 720,
+    "originalText": "30 суток",
+    "category": "23",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 152,
+    "name": "Соус 1000 островов",
+    "shelfLifeHours": 360,
+    "originalText": "15 суток",
+    "category": "23",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 153,
+    "name": "Майонез",
+    "shelfLifeHours": 336,
+    "originalText": "14 суток",
+    "category": "23",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 154,
+    "name": "Соус Цезарь",
+    "shelfLifeHours": 336,
+    "originalText": "14 суток",
+    "category": "23",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 155,
+    "name": "Соус Релиш",
+    "shelfLifeHours": 168,
+    "originalText": "7 суток",
+    "category": "23",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 156,
+    "name": "Соус Песто",
+    "shelfLifeHours": 120,
+    "originalText": "5 суток",
+    "category": "23",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 157,
+    "name": "Лук репчатый",
+    "shelfLifeHours": 720,
+    "originalText": "30 суток",
+    "category": "24",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 158,
+    "name": "Огурцы",
+    "shelfLifeHours": 360,
+    "originalText": "15 суток",
+    "category": "24",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 159,
+    "name": "Томаты",
+    "shelfLifeHours": 360,
+    "originalText": "15 суток",
+    "category": "24",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 160,
+    "name": "Томаты черри",
+    "shelfLifeHours": 360,
+    "originalText": "15 суток",
+    "category": "24",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 161,
+    "name": "Укроп/Петрушка/Кинза",
+    "shelfLifeHours": 120,
+    "originalText": "5 суток",
+    "category": "24",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 162,
+    "name": "Сельдерей",
+    "shelfLifeHours": 1440,
+    "originalText": "60 суток",
+    "category": "24",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 163,
+    "name": "Перец болгарский",
+    "shelfLifeHours": 360,
+    "originalText": "15 суток",
+    "category": "24",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 164,
+    "name": "Яблоки",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "25",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 165,
+    "name": "Салат листовой",
+    "shelfLifeHours": 240,
+    "originalText": "10 суток",
+    "category": "24",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 166,
+    "name": "Салат фриллис",
+    "shelfLifeHours": 336,
+    "originalText": "14 суток",
+    "category": "24",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 167,
+    "name": "Салат айсберг",
+    "shelfLifeHours": 240,
+    "originalText": "10 суток",
+    "category": "24",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 168,
+    "name": "Капуста б/к",
+    "shelfLifeHours": 2880,
+    "originalText": "120 суток",
+    "category": "24",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 169,
+    "name": "Свекла",
+    "shelfLifeHours": 2160,
+    "originalText": "90 суток",
+    "category": "24",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 170,
+    "name": "Морковь",
+    "shelfLifeHours": 4320,
+    "originalText": "180 суток",
+    "category": "24",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 171,
+    "name": "Картофель",
+    "shelfLifeHours": 2880,
+    "originalText": "120 суток",
+    "category": "24",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 172,
+    "name": "Шампиньоны",
+    "shelfLifeHours": 120,
+    "originalText": "5 суток",
+    "category": "24",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 173,
+    "name": "Груша свежая",
+    "shelfLifeHours": 720,
+    "originalText": "30 суток",
+    "category": "24",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 174,
+    "name": "Клубника свежая",
+    "shelfLifeHours": 120,
+    "originalText": "5 суток",
+    "category": "24",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 175,
+    "name": "Чеснок",
+    "shelfLifeHours": 720,
+    "originalText": "30 суток",
+    "category": "24",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 176,
+    "name": "Голубика свежая",
+    "shelfLifeHours": 120,
+    "originalText": "5 суток",
+    "category": "24",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 177,
+    "name": "Малина свежая",
+    "shelfLifeHours": 120,
+    "originalText": "5 суток",
+    "category": "24",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 178,
+    "name": "Киви",
+    "shelfLifeHours": 720,
+    "originalText": "30 суток",
+    "category": "24",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 179,
+    "name": "Виноград",
+    "shelfLifeHours": 168,
+    "originalText": "7 суток",
+    "category": "24",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 180,
+    "name": "Мандарин",
+    "shelfLifeHours": 336,
+    "originalText": "14 суток",
+    "category": "24",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 181,
+    "name": "Банан",
+    "shelfLifeHours": 168,
+    "originalText": "7 суток",
+    "category": "24",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 182,
+    "name": "Инжир",
+    "shelfLifeHours": 240,
+    "originalText": "10 суток",
+    "category": "24",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 183,
+    "name": "Салат листовой",
+    "shelfLifeHours": 24,
+    "originalText": "24 часа",
+    "category": "25",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 188,
+    "name": "Грибы шампиньоны",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "25",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 189,
+    "name": "Сельдерей",
+    "shelfLifeHours": 24,
+    "originalText": "24 часа",
+    "category": "25",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 190,
+    "name": "Груша",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "25",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 350,
+    "name": "Бананы",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "25",
+    "notes": "+4 +6"
+  },	
+  {
+    "id": 351,
+    "name": "Яблоки",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "25",
+    "notes": "+4 +6"
+  },	
+  {
+    "id": 352,
+    "name": "Малина",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "25",
+    "notes": "+4 +6"
+  },	
+  {
+    "id": 353,
+    "name": "Мандарин",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "25",
+    "notes": "+4 +6"
+  },	
+  {
+    "id": 191,
+    "name": "Киви",
+    "shelfLifeHours": 24,
+    "originalText": "24 часа",
+    "category": "25",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 349,
+    "name": "Виноград",
+    "shelfLifeHours": 24,
+    "originalText": "24 часа",
+    "category": "25",
+    "notes": "+4 +6"
+  },	
+  {
+    "id": 192,
+    "name": "Клубника",
+    "shelfLifeHours": 6,
+    "originalText": "6 часов",
+    "category": "25",
+    "notes": "+4 +6"
+  },
+	{
+    "id": 348,
+    "name": "Голубика",
+    "shelfLifeHours": 6,
+    "originalText": "6 часов",
+    "category": "25",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 193,
+    "name": "Инжир",
+    "shelfLifeHours": 24,
+    "originalText": "24 часа ",
+    "category": "25",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 194,
+    "name": "Орех пекан",
+    "shelfLifeHours": 720,
+    "originalText": "30 суток",
+    "category": "26",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 195,
+    "name": "Фисташка дробленая",
+    "shelfLifeHours": 720,
+    "originalText": "30 суток",
+    "category": "26",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 196,
+    "name": "Грецкий орех",
+    "shelfLifeHours": 720,
+    "originalText": "30 суток",
+    "category": "26",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 197,
+    "name": "Арахис",
+    "shelfLifeHours": 720,
+    "originalText": "30 суток",
+    "category": "26",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 198,
+    "name": "Миндальные лепестки",
+    "shelfLifeHours": 8760,
+    "originalText": "1 год",
+    "category": "26",
+    "notes": "+4 +6"
+  },
+  {
+    "id": 199,
+    "name": "Семена льна",
+    "shelfLifeHours": 960,
+    "originalText": "40 суток",
+    "category": "8",
+    "notes": "Не выше 24 градусов"
+  },
+  {
+    "id": 200,
+    "name": "Овсянка",
+    "shelfLifeHours": 2160,
+    "originalText": "90 суток",
+    "category": "8",
+    "notes": "Не выше 24 градусов"
+  },
+  {
+    "id": 201,
+    "name": "Крупа манная",
+    "shelfLifeHours": 3600,
+    "originalText": "150 суток",
+    "category": "8",
+    "notes": "Не выше 24 градусов"
+  },
+  {
+    "id": 202,
+    "name": "Греча",
+    "shelfLifeHours": 3600,
+    "originalText": "150 суток",
+    "category": "8",
+    "notes": "Не выше 24 градусов"
+  },
+  {
+    "id": 203,
+    "name": "Крупа пшеничная",
+    "shelfLifeHours": 3600,
+    "originalText": "150 суток",
+    "category": "8",
+    "notes": "Не выше 24 градусов"
+  },
+  {
+    "id": 204,
+    "name": "Рис",
+    "shelfLifeHours": 3600,
+    "originalText": "150 суток",
+    "category": "8",
+    "notes": "Не выше 24 градусов"
+  },
+  {
+    "id": 205,
+    "name": "Макаронны",
+    "shelfLifeHours": 3600,
+    "originalText": "150 суток",
+    "category": "8",
+    "notes": "Не выше 24 градусов"
+  },
+  {
+    "id": 206,
+    "name": "Мука",
+    "shelfLifeHours": 2880,
+    "originalText": "120 суток",
+    "category": "8",
+    "notes": "Не выше 24 градусов"
+  },
+  {
+    "id": 207,
+    "name": "Изюм",
+    "shelfLifeHours": 2160,
+    "originalText": "90 суток",
+    "category": "8",
+    "notes": "Не выше 24 градусов"
+  },
+  {
+    "id": 208,
+    "name": "Соль",
+    "shelfLifeHours": 12960,
+    "originalText": "540 суток",
+    "category": "8",
+    "notes": "Не выше 24 градусов"
+  },
+  {
+    "id": 209,
+    "name": "Лук фри",
+    "shelfLifeHours": 2160,
+    "originalText": "90 суток",
+    "category": "8",
+    "notes": "Не выше 24 градусов"
+  },
+  {
+    "id": 210,
+    "name": "Перец молотый",
+    "shelfLifeHours": 2160,
+    "originalText": "90 суток",
+    "category": "8",
+    "notes": "Не выше 24 градусов"
+  },
+  {
+    "id": 211,
+    "name": "Орегано",
+    "shelfLifeHours": 2160,
+    "originalText": "90 суток",
+    "category": "8",
+    "notes": "Не выше 24 градусов"
+  },
+  {
+    "id": 212,
+    "name": "Прованские травы",
+    "shelfLifeHours": 2160,
+    "originalText": "90 суток",
+    "category": "8",
+    "notes": "3 месяца"
+  },
+  {
+    "id": 213,
+    "name": "Паприка молотая",
+    "shelfLifeHours": 720,
+    "originalText": "30 суток",
+    "category": "8",
+    "notes": "30 суток"
+  },
+  {
+    "id": 214,
+    "name": "Сахарная пудра",
+    "shelfLifeHours": 720,
+    "originalText": "30 суток",
+    "category": "8",
+    "notes": "30 суток"
+  },
+  {
+    "id": 215,
+    "name": "Мука",
+    "shelfLifeHours": 2160,
+    "originalText": "90 суток",
+    "category": "8",
+    "notes": "3 месяца"
+  },
+  {
+    "id": 216,
+    "name": "Розмарин",
+    "shelfLifeHours": 3600,
+    "originalText": "150 суток",
+    "category": "8",
+    "notes": "5 месяцев"
+  },
+  {
+    "id": 217,
+    "name": "Сахар",
+    "shelfLifeHours": 3600,
+    "originalText": "150 суток",
+    "category": "8",
+    "notes": "5 месяцев"
+  },
+  {
+    "id": 218,
+    "name": "Разрыхлитель",
+    "shelfLifeHours": 2160,
+    "originalText": "90 суток",
+    "category": "8",
+    "notes": "3 месяца"
+  },
+  {
+    "id": 219,
+    "name": "Ванилин",
+    "shelfLifeHours": 2160,
+    "originalText": "90 суток",
+    "category": "8",
+    "notes": "3 месяца"
+  },
+  {
+    "id": 220,
+    "name": "Клубника суб-ная",
+    "shelfLifeHours": 168,
+    "originalText": "7 суток",
+    "category": "8",
+    "notes": "7 суток"
+  },
+  {
+    "id": 221,
+    "name": "Кунжут",
+    "shelfLifeHours": 960,
+    "originalText": "40 суток",
+    "category": "8",
+    "notes": "40 суток"
+  },
+  {
+    "id": 222,
+    "name": "Чеснок сухой",
+    "shelfLifeHours": 3600,
+    "originalText": "150 суток",
+    "category": "8",
+    "notes": "5 месяцев"
+  },
+  {
+    "id": 223,
+    "name": "Семена тыквы",
+    "shelfLifeHours": 2160,
+    "originalText": "90 суток",
+    "category": "8",
+    "notes": "3 месяца"
+  },
+  {
+    "id": 224,
+    "name": "Булгур",
+    "shelfLifeHours": 2160,
+    "originalText": "90 суток",
+    "category": "8",
+    "notes": "3 месяца"
+  },
+  {
+    "id": 227,
+    "name": "Кумин",
+    "shelfLifeHours": 2160,
+    "originalText": "90 суток",
+    "category": "8",
+    "notes": "3 месяца"
+  },
+  {
+    "id": 228,
+    "name": "Кукурузный крахмал",
+    "shelfLifeHours": 2160,
+    "originalText": "90 суток",
+    "category": "8",
+    "notes": "3 месяца"
+  },
+  {
+    "id": 229,
+    "name": "Кардамон",
+    "shelfLifeHours": 2160,
+    "originalText": "90 суток",
+    "category": "8",
+    "notes": "3 месяца"
+  },
+  {
+    "id": 230,
+    "name": "Кориандр",
+    "shelfLifeHours": 2160,
+    "originalText": "90 суток",
+    "category": "8",
+    "notes": "3 месяца"
+  },
+  {
+    "id": 231,
+    "name": "Соус соевый",
+    "shelfLifeHours": 120,
+    "originalText": "5 суток",
+    "category": "27",
+    "notes": "-"
+  },
+  {
+    "id": 232,
+    "name": "Джем в асс-те",
+    "shelfLifeHours": 120,
+    "originalText": "5 суток",
+    "category": "27",
+    "notes": ""
+  },
+  {
+    "id": 233,
+    "name": "Молоко сгущенное",
+    "shelfLifeHours": 24,
+    "originalText": "24 часа",
+    "category": "27",
+    "notes": ""
+  },
+  {
+    "id": 234,
+    "name": "Сметана",
+    "shelfLifeHours": 24,
+    "originalText": "24 часа",
+    "category": "27",
+    "notes": ""
+  },
+  {
+    "id": 240,
+    "name": "Мёд",
+    "shelfLifeHours": 120,
+    "originalText": "5 суток",
+    "category": "27",
+    "notes": ""
+  },
+  {
+    "id": 241,
+    "name": "Свеженарезанные ягоды",
+    "shelfLifeHours": 3,
+    "originalText": "3 часа",
+    "category": "25",
+    "notes": ""
+  },
+  {
+    "id": 242,
+    "name": "Масло растительное",
+    "shelfLifeHours": 120,
+    "originalText": "5 суток",
+    "category": "27",
+    "notes": ""
+  },
+  {
+    "id": 243,
+    "name": "Масло сливочное",
+    "shelfLifeHours": 24,
+    "originalText": "24 часа",
+    "category": "27",
+    "notes": ""
+  },
+  {
+    "id": 244,
+    "name": "Посыпка кондитерская",
+    "shelfLifeHours": 720,
+    "originalText": "30 суток",
+    "category": "27",
+    "notes": ""
+  },
+  {
+    "id": 245,
+    "name": "Сливочный сыр",
+    "shelfLifeHours": 24,
+    "originalText": "24 часа",
+    "category": "27",
+    "notes": ""
+	},
+	{
+		"id": 246,
+		"name": "Кофе (в бункере)",
+		"shelfLifeHours": 24,
+		"originalText": "1 бизнес-день",
+		"category": "16",
+		"notes": ""
+	},
+	{
+		"id": 247,
+		"name": "Фильтр-кофе",
+		"shelfLifeHours": 4,
+		"originalText": "4 часа с момента заваривания",
+		"category": "16",
+		"notes": ""
+	},
+	{
+	"id": 248,
+	"name": "Кофе молотый",
+	"shelfLifeHours": 336,
+	"originalText": "14 суток",
+	"category": "16",
+	"notes": ""
+	},
+	{
+	"id": 250,
+	"name": "Какао",
+	"shelfLifeHours": 2160,
+	"originalText": "3 месяца",
+	"category": "16",
+	"notes": ""
+	},
+	{
+	"id": 251,
+	"name": "Матча Хлебник",
+	"shelfLifeHours": 1440,
+	"originalText": "60 суток",
+	"category": "16",
+	"notes": ""
+	},
+	{
+	"id": 252,
+	"name": "Матча сторонний поставщик",
+	"shelfLifeHours": 2160,
+	"originalText": "90 суток",
+	"category": "16",
+	"notes": ""
+	},
+	{
+	"id": 254,
+	"name": "Цикорий",
+	"shelfLifeHours": 720,
+	"originalText": "30 суток",
+	"category": "16",
+	"notes": ""
+	},
+	{
+	"id": 256,
+	"name": "Ванильный сахар",
+	"shelfLifeHours": 2160,
+	"originalText": "3 месяца",
+	"category": "16",
+	"notes": ""
+	},
+	{
+	"id": 258,
+	"name": "Корица молотая",
+	"shelfLifeHours": 4320,
+	"originalText": "6 месяцев",
+	"category": "16",
+	"notes": ""
+	},
+	{
+	"id": 260,
+	"name": "Молоко эконива",
+	"shelfLifeHours": 72,
+	"originalText": "3 суток",
+	"category": "18",
+	"notes": ""
+	},
+	{
+	"id": 261,
+	"name": "Молоко северная долина",
+	"shelfLifeHours": 36,
+	"originalText": "36 часов",
+	"category": "18",
+	"notes": ""
+	},
+	{
+	"id": 262,
+	"name": "Раст молоко planto",
+	"shelfLifeHours": 72,
+	"originalText": "3 суток",
+	"category": "18",
+	"notes": ""
+	},
+	{
+	"id": 263,
+	"name": "Раст молоко veganatura",
+	"shelfLifeHours": 72,
+	"originalText": "3 суток",
+	"category": "18",
+	"notes": ""
+	},
+	{
+	"id": 264,
+	"name": "Раст молоко hi barista",
+	"shelfLifeHours": 72,
+	"originalText": "3 суток",
+	"category": "18",
+	"notes": ""
+	},
+	{
+	"id": 265,
+	"name": "Раст молоко greenmilk",
+	"shelfLifeHours": 96,
+	"originalText": "4 суток",
+	"category": "18",
+	"notes": ""
+	},
+	{
+	"id": 266,
+	"name": "Молоко безлактозное",
+	"shelfLifeHours": 48,
+	"originalText": "48 часов",
+	"category": "18",
+	"notes": ""
+	},
+	{
+	"id": 267,
+	"name": "Сливки 10%",
+	"shelfLifeHours": 36,
+	"originalText": "36 часов",
+	"category": "18",
+	"notes": ""
+	},
+	{
+	"id": 271,
+	"name": "П/Ф Сливки в сифоне",
+	"shelfLifeHours": 24,
+	"originalText": "24 часа",
+	"category": "10",
+	"notes": ""
+	},
+	{
+	"id": 272,
+	"name": "Сливки в баллоне",
+	"shelfLifeHours": 168,
+	"originalText": "7 суток",
+	"category": "10",
+	"notes": ""
+	},
+	{
+	"id": 273,
+	"name": "Тоник Индиан",
+	"shelfLifeHours": 24,
+	"originalText": "24 часа",
+	"category": "10",
+	"notes": ""
+	},
+	{
+	"id": 274,
+	"name": "Вода газ",
+	"shelfLifeHours": 24,
+	"originalText": "24 часа",
+	"category": "10",
+	"notes": ""
+	},
+	{
+	"id": 275,
+	"name": "Апельсиновый сок",
+	"shelfLifeHours": 24,
+	"originalText": "24 часа",
+	"category": "10",
+	"notes": ""
+	},
+	{
+	"id": 276,
+	"name": "Арахис дроблёный",
+	"shelfLifeHours": 4320,
+	"originalText": "6 месяцев",
+	"category": "10",
+	"notes": ""
+	},
+	{
+	"id": 277,
+	"name": "Арахисовая паста",
+	"shelfLifeHours": 720,
+	"originalText": "30 суток",
+	"category": "10",
+	"notes": ""
+	},
+	{
+	"id": 278,
+	"name": "Мёд натуральный, цветочный",
+	"shelfLifeHours": 8760,
+	"originalText": "1 год",
+	"category": "10",
+	"notes": ""
+	},
+	{
+	"id": 279,
+	"name": "Сыр almette",
+	"shelfLifeHours": 240,
+	"originalText": "10 суток",
+	"category": "18",
+	"notes": ""
+	},
+	{
+	"id": 280,
+	"name": "Сыр viola",
+	"shelfLifeHours": 240,
+	"originalText": "10 суток",
+	"category": "18",
+	"notes": ""
+	},
+	{
+	"id": 281,
+	"name": "Сыр hochland cremette",
+	"shelfLifeHours": 240,
+	"originalText": "10 суток",
+	"category": "18",
+	"notes": ""
+	},
+	{
+	"id": 282,
+	"name": "Премикс для напитка",
+	"shelfLifeHours": 720,
+	"originalText": "После дефростации при +4±2°С 30 суток",
+	"category": "10",
+	"notes": ""
+	},
+	{
+	"id": 283,
+	"name": "Сиропы в ассте richeza",
+	"shelfLifeHours": 2160,
+	"originalText": "90 суток",
+	"category": "10",
+	"notes": ""
+	},
+	{
+	"id": 284,
+	"name": "Сиропы в ассте gourmix",
+	"shelfLifeHours": 2880,
+	"originalText": "120 суток",
+	"category": "10",
+	"notes": ""
+	},
+	{
+	"id": 285,
+	"name": "Сиропы в ассте Хлебник",
+	"shelfLifeHours": 2160,
+	"originalText": "90 суток",
+	"category": "10",
+	"notes": ""
+	},
+	{
+	"id": 286,
+	"name": "Маршмеллоу",
+	"shelfLifeHours": 720,
+	"originalText": "30 суток",
+	"category": "10",
+	"notes": ""
+	},
+	{
+	"id": 287,
+	"name": "Попкорн Карамельный",
+	"shelfLifeHours": 168,
+	"originalText": "7 суток",
+	"category": "10",
+	"notes": ""
+	},
+	{
+	"id": 288,
+	"name": "Мороженое",
+	"shelfLifeHours": 240,
+	"originalText": "10 суток",
+	"category": "18",
+	"notes": ""
+	},
+	{
+	"id": 289,
+	"name": "Мороженое мягкое",
+	"shelfLifeHours": 36,
+	"originalText": "36 часов",
+	"category": "18",
+	"notes": ""
+	},
+	{
+	"id": 290,
+	"name": "Лед",
+	"shelfLifeHours": 2160,
+	"originalText": "90 суток",
+	"category": "10",
+	"notes": ""
+	},
+	{
+	"id": 291,
+	"name": "Ягоды после дефростации",
+	"shelfLifeHours": 24,
+	"originalText": "24 часа после дефростации",
+	"category": "17",
+	"notes": ""
+	},
+	{
+	"id": 292,
+	"name": "Ягода (заморозка)",
+	"shelfLifeHours": 4320,
+	"originalText": "6 месяцев",
+	"category": "17",
+	"notes": ""
+	},
+	{
+	"id": 293,
+	"name": "Фрукты немытые",
+	"shelfLifeHours": 720,
+	"originalText": "30 суток с даты прихода, если нет этикетки",
+	"category": "17",
+	"notes": ""
+	},
+	{
+	"id": 294,
+	"name": "Апельсин",
+	"shelfLifeHours": 24,
+	"originalText": "24 часа",
+	"category": "17",
+	"notes": ""
+	},
+	{
+	"id": 296,
+	"name": "Банан",
+	"shelfLifeHours": 12,
+	"originalText": "12 часов",
+	"category": "17",
+	"notes": ""
+	},
+	{
+	"id": 297,
+	"name": "Мята МЫТАЯ",
+	"shelfLifeHours": 24,
+	"originalText": "24 часа с момента, как была помыта",
+	"category": "17",
+	"notes": ""
+	},
+	{
+	"id": 298,
+	"name": "Мята НЕМЫТАЯ",
+	"shelfLifeHours": 336,
+	"originalText": "14 суток с даты прихода, если нет этикетки",
+	"category": "17",
+	"notes": ""
+	},
+	{
+	"id": 299,
+	"name": "Торт Апельсин шоколад",
+	"shelfLifeHours": 2160,
+	"originalText": "90 суток",
+	"category": "6",
+	"notes": ""
+	},
+	{
+	"id": 300,
+	"name": "Торт красный бархат",
+	"shelfLifeHours": 2160,
+	"originalText": "90 суток",
+	"category": "6",
+	"notes": ""
+	},
+	{
+	"id": 301,
+	"name": "Торт морковный",
+	"shelfLifeHours": 2160,
+	"originalText": "90 суток",
+	"category": "6",
+	"notes": ""
+	},
+	{
+	"id": 302,
+	"name": "Торт Наполеон",
+	"shelfLifeHours": 2160,
+	"originalText": "90 суток",
+	"category": "6",
+	"notes": ""
+	},
+	{
+	"id": 303,
+	"name": "Торт Пломбирный",
+	"shelfLifeHours": 2160,
+	"originalText": "90 суток",
+	"category": "6",
+	"notes": ""
+	},
+	{
+	"id": 304,
+	"name": "Торт сметанник",
+	"shelfLifeHours": 1440,
+	"originalText": "60 суток",
+	"category": "6",
+	"notes": ""
+	},
+	{
+	"id": 305,
+	"name": "Торт молочная девочка",
+	"shelfLifeHours": 2160,
+	"originalText": "90 суток",
+	"category": "6",
+	"notes": ""
+	},
+	{
+	"id": 306,
+	"name": "Торт шокомания",
+	"shelfLifeHours": 2160,
+	"originalText": "90 суток",
+	"category": "6",
+	"notes": ""
+	},
+	{
+	"id": 307,
+	"name": "Булочка заварная со сливками",
+	"shelfLifeHours": 12,
+	"originalText": "12 часов",
+	"category": "13",
+	"notes": ""
+	},
+	{
+	"id": 308,
+	"name": "Буше",
+	"shelfLifeHours": 48,
+	"originalText": "48 часов",
+	"category": "13",
+	"notes": ""
+	},
+	{
+	"id": 309,
+	"name": "Смедовик с черносливом",
+	"shelfLifeHours": 48,
+	"originalText": "48 часов",
+	"category": "13",
+	"notes": ""
+	},
+	{
+	"id": 310,
+	"name": "Картошка в шоколадной обсыпке",
+	"shelfLifeHours": 120,
+	"originalText": "120 часов",
+	"category": "13",
+	"notes": ""
+	},
+	{
+	"id": 311,
+	"name": "Кейк-попс",
+	"shelfLifeHours": 72,
+	"originalText": "72 часа",
+	"category": "13",
+	"notes": ""
+	},
+	{
+	"id": 312,
+	"name": "Кейк-попс Миндальный",
+	"shelfLifeHours": 72,
+	"originalText": "72 часа",
+	"category": "13",
+	"notes": ""
+	},
+	{
+	"id": 313,
+	"name": "Макарони",
+	"shelfLifeHours": 48,
+	"originalText": "48 часов",
+	"category": "13",
+	"notes": ""
+	},
+	{
+	"id": 314,
+	"name": "Медовик",
+	"shelfLifeHours": 48,
+	"originalText": "48 часов",
+	"category": "13",
+	"notes": ""
+	},
+	{
+	"id": 315,
+	"name": "Молочный ломтик",
+	"shelfLifeHours": 48,
+	"originalText": "48 часов",
+	"category": "13",
+	"notes": ""
+	},
+	{
+	"id": 316,
+	"name": "Пахлава",
+	"shelfLifeHours": 72,
+	"originalText": "72 часа",
+	"category": "13",
+	"notes": ""
+	},
+	{
+	"id": 317,
+	"name": "Рулет Вишневый",
+	"shelfLifeHours": 72,
+	"originalText": "72 часа",
+	"category": "13",
+	"notes": ""
+	},
+	{
+	"id": 318,
+	"name": "Сникерс",
+	"shelfLifeHours": 72,
+	"originalText": "72 часа",
+	"category": "13",
+	"notes": ""
+	},
+	{
+	"id": 319,
+	"name": "Эклер",
+	"shelfLifeHours": 72,
+	"originalText": "72 часа",
+	"category": "13",
+	"notes": ""
+	},
+	{
+	"id": 320,
+	"name": "Сердце клубника",
+	"shelfLifeHours": 72,
+	"originalText": "72 часа",
+	"category": "13",
+	"notes": ""
+	},
+	{
+	"id": 321,
+	"name": "Трюфель в шоколаде",
+	"shelfLifeHours": 120,
+	"originalText": "5 суток",
+	"category": "13",
+	"notes": ""
+	},
+	{
+	"id": 322,
+	"name": "Десерт сливочный вупи-пай",
+	"shelfLifeHours": 48,
+	"originalText": "48 часов",
+	"category": "13",
+	"notes": ""
+	},
+	{
+	"id": 323,
+	"name": "Десерт вишневый",
+	"shelfLifeHours": 48,
+	"originalText": "48 часов",
+	"category": "13",
+	"notes": ""
+	},
+	{
+	"id": 324,
+	"name": "Кольцо песочное",
+	"shelfLifeHours": 72,
+	"originalText": "72 ч",
+	"category": "14",
+	"notes": ""
+	},
+	{
+	"id": 325,
+	"name": "Полоска с абрикосом",
+	"shelfLifeHours": 48,
+	"originalText": "48ч",
+	"category": "14",
+	"notes": ""
+	},
+	{
+	"id": 326,
+	"name": "Полоска со сгущенкой",
+	"shelfLifeHours": 48,
+	"originalText": "48ч",
+	"category": "14",
+	"notes": ""
+	},
+	{
+	"id": 327,
+	"name": "Печенье всеволожское",
+	"shelfLifeHours": 360,
+	"originalText": "15 суток",
+	"category": "14",
+	"notes": ""
+	},
+	{
+	"id": 328,
+	"name": "Печенье с изюмом",
+	"shelfLifeHours": 360,
+	"originalText": "15 суток",
+	"category": "14",
+	"notes": ""
+	},
+	{
+	"id": 329,
+	"name": "Сочень с творогом",
+	"shelfLifeHours": 48,
+	"originalText": "48 часов",
+	"category": "14",
+	"notes": ""
+	},
+	{
+	"id": 330,
+	"name": "Пуговки хрустящие",
+	"shelfLifeHours": 360,
+	"originalText": "15 суток",
+	"category": "14",
+	"notes": ""
+	},
+	{
+	"id": 332,
+	"name": "Кекс морковный",
+	"shelfLifeHours": 72,
+	"originalText": "72 часа",
+	"category": "15",
+	"notes": ""
+	},
+	{
+	"id": 333,
+	"name": "Кекс с изюмом",
+	"shelfLifeHours": 72,
+	"originalText": "72 часа",
+	"category": "15",
+	"notes": ""
+	},
+	{
+	"id": 334,
+	"name": "Кекс трюфельный",
+	"shelfLifeHours": 72,
+	"originalText": "72 часа",
+	"category": "15",
+	"notes": ""
+	},
+	{
+	"id": 335,
+	"name": "Кекс лимонный",
+	"shelfLifeHours": 72,
+	"originalText": "72 часа",
+	"category": "15",
+	"notes": ""
+	},
+	{
+	"id": 336,
+	"name": "Маффин апельсиновый",
+	"shelfLifeHours": 72,
+	"originalText": "72 часа",
+	"category": "15",
+	"notes": ""
+	},
+	{
+	"id": 337,
+	"name": "Маффин ягоды",
+	"shelfLifeHours": 72,
+	"originalText": "72 часа",
+	"category": "15",
+	"notes": ""
+	},
+	{
+	"id": 338,
+	"name": "Торт Апельсин шоколад",
+	"shelfLifeHours": 48,
+	"originalText": "48 часов",
+	"category": "7",
+	"notes": ""
+	},
+	{
+	"id": 339,
+	"name": "Торт красный бархат",
+	"shelfLifeHours": 48,
+	"originalText": "48 часов",
+	"category": "7",
+	"notes": ""
+	},
+	{
+	"id": 340,
+	"name": "Торт морковный",
+	"shelfLifeHours": 48,
+	"originalText": "48 часов",
+	"category": "7",
+	"notes": ""
+	},
+	{
+	"id": 341,
+	"name": "Торт Наполеон",
+	"shelfLifeHours": 48,
+	"originalText": "48 часов",
+	"category": "7",
+	"notes": ""
+	},
+	{
+	"id": 342,
+	"name": "Торт Пломбирный",
+	"shelfLifeHours": 48,
+	"originalText": "48 часов",
+	"category": "7",
+	"notes": ""
+	},
+	{
+	"id": 343,
+	"name": "Торт сметанник",
+	"shelfLifeHours": 48,
+	"originalText": "48 часов",
+	"category": "7",
+	"notes": ""
+	},
+	{
+	"id": 344,
+	"name": "Торт молочная девочка",
+	"shelfLifeHours": 48,
+	"originalText": "48 часов",
+	"category": "7",
+	"notes": ""
+	},
+	{
+	"id": 345,
+	"name": "Торт шокомания",
+	"shelfLifeHours": 48,
+	"originalText": "48 часов",
+	"category": "7",
+	"notes": ""
+	},
+	{
+	"id": 346,
+	"name": "Корица",
+	"shelfLifeHours": 4320,
+	"originalText": "6 месяцев",
+	"category": "16",
+	"notes": ""
+	},
+	{
+	"id": 347,
+	"name": "Бадьян",
+	"shelfLifeHours": 4320,
+	"originalText": "6 месяцев",
+	"category": "16",
+	"notes": ""
+	},
+	{
+	"id": 347,
+	"name": "Гвоздика",
+	"shelfLifeHours": 4320,
+	"originalText": "6 месяцев",
+	"category": "16",
+	"notes": ""
+	},
+  {
+    "id": 353,
+    "name": "Мандарин",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "25",
+    "notes": "+4 +6"
+  },			
+  {
+    "id": 354,
+    "name": "Сосиска с сыром",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "29",
+    "notes": "+4 +6"
+  },		
+  {
+    "id": 355,
+    "name": "Слойка со шпинатом",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "29",
+    "notes": "+4 +6"
+  },		
+  {
+    "id": 356,
+    "name": "Кленовый пекан",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "28",
+    "notes": "+4 +6"
+  },		
+  {
+    "id": 353,
+    "name": "Слойка с абрикосом",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "28",
+    "notes": "+4 +6"
+  },			
+  {
+    "id": 354,
+    "name": "Слойка с клубникой",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "28",
+    "notes": "+4 +6"
+  },		
+  {
+    "id": 355,
+    "name": "Слойка с лимоном",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "28",
+    "notes": "+4 +6"
+  },		
+  {
+    "id": 356,
+    "name": "Фисташковая косичка",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "28",
+    "notes": "+4 +6"
+  },	
+	{
+	"id": 357,
+	"name": "Ватрушка с творогом",
+	"shelfLifeHours": 12,
+	"originalText": "12 часов",
+	"category": "28",
+	"notes": ""
+	},
+	{
+	"id": 358,
+	"name": "Рогалик с сыром",
+	"shelfLifeHours": 12,
+	"originalText": "12 часов",
+	"category": "29",
+	"notes": ""
+	},
+  {
+    "id": 359,
+    "name": "Слойка баварская",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "29",
+    "notes": "+4 +6"
+  },			
+  {
+    "id": 360,
+    "name": "Пирожок курага",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "30",
+    "notes": "+4 +6"
+  },		
+  {
+    "id": 361,
+    "name": "Сырная косичка",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "29",
+    "notes": "+4 +6"
+  },		
+  {
+    "id": 362,
+    "name": "Конверт с кур/сыром",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "29",
+    "notes": "+4 +6"
+  },		
+  {
+    "id": 363,
+    "name": "Круассан классический",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "29",
+    "notes": "+4 +6"
+  },			
+  {
+    "id": 364,
+    "name": "Круассан миндаль",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "28",
+    "notes": "+4 +6"
+  },		
+  {
+    "id": 365,
+    "name": "Круассан шоколад",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "28",
+    "notes": "+4 +6"
+  },		
+  {
+    "id": 366,
+    "name": "Малина миндаль",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "28",
+    "notes": "+4 +6"
+  },		
+  {
+    "id": 367,
+    "name": "Рулет изюм",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "28",
+    "notes": "+4 +6"
+  },			
+  {
+    "id": 368,
+    "name": "Рулет корица",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "28",
+    "notes": "+4 +6"
+  },		
+  {
+    "id": 369,
+    "name": "Рулет мак",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "28",
+    "notes": "+4 +6"
+  },		
+  {
+    "id": 370,
+    "name": "Розан творог",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "28",
+    "notes": "+4 +6"
+  },	
+	{
+	"id": 371,
+	"name": "Курник",
+	"shelfLifeHours": 12,
+	"originalText": "12 часов",
+	"category": "29",
+	"notes": ""
+	},
+	{
+	"id": 372,
+	"name": "Хачапури",
+	"shelfLifeHours": 12,
+	"originalText": "12 часов",
+	"category": "29",
+	"notes": ""
+	},
+  {
+    "id": 373,
+    "name": "Ржанник брынза",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "29",
+    "notes": "+4 +6"
+  },			
+  {
+    "id": 374,
+    "name": "Сырная палочка",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "29",
+    "notes": "+4 +6"
+  },		
+  {
+    "id": 375,
+    "name": "Флэт бекон",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "29",
+    "notes": "+4 +6"
+  },		
+  {
+    "id": 376,
+    "name": "Флэт томаты и моцарелла",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "29",
+    "notes": "+4 +6"
+  },		
+  {
+    "id": 378,
+    "name": "Мини пицца",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "29",
+    "notes": "+4 +6"
+  },			
+  {
+    "id": 379,
+    "name": "Слойка заварной крем",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "28",
+    "notes": "+4 +6"
+  },		
+  {
+    "id": 380,
+    "name": "Пирожок картофель",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "30",
+    "notes": "+4 +6"
+  },		
+  {
+    "id": 381,
+    "name": "Пирожок капуста",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "30",
+    "notes": "+4 +6"
+  },	
+  {
+    "id": 382,
+    "name": "Пирожок печень",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "30",
+    "notes": "+4 +6"
+  },			
+  {
+    "id": 383,
+    "name": "Пирожок рис, кур",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "30",
+    "notes": "+4 +6"
+  },		
+  {
+    "id": 384,
+    "name": "Пирожок яблоко",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "30",
+    "notes": "+4 +6"
+  },		
+  {
+    "id": 385,
+    "name": "Сосиска в тесте",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "30",
+    "notes": "+4 +6"
+  },	
+	{
+	"id": 386,
+	"name": "Тыквенный",
+	"shelfLifeHours": 12,
+	"originalText": "6 месяцев",
+	"category": "31",
+	"notes": ""
+	},
+	{
+	"id": 387,
+	"name": "Отрубной",
+	"shelfLifeHours": 12,
+	"originalText": "6 месяцев",
+	"category": "31",
+	"notes": ""
+	},
+  {
+    "id": 388,
+    "name": "Бородинский",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "31",
+    "notes": "+4 +6"
+  },			
+  {
+    "id": 389,
+    "name": "Мультизерновой",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "31",
+    "notes": "+4 +6"
+  },		
+  {
+    "id": 390,
+    "name": "Батон городской",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "31",
+    "notes": "+4 +6"
+  },		
+  {
+    "id": 391,
+    "name": "Батон нарезной",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "31",
+    "notes": "+4 +6"
+  },		
+  {
+    "id": 392,
+    "name": "Рожь",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "31",
+    "notes": "+4 +6"
+  },			
+  {
+    "id": 393,
+    "name": "Багет ржаной",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "31",
+    "notes": "+4 +6"
+  },		
+  {
+    "id": 394,
+    "name": "Фокачча",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "31",
+    "notes": "+4 +6"
+  },		
+  {
+    "id": 395,
+    "name": "Подсолнечный",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "31",
+    "notes": "+4 +6"
+  },	
+  {
+    "id": 396,
+    "name": "Дарницкий",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "31",
+    "notes": "+4 +6"
+  },		
+  {
+    "id": 397,
+    "name": "Десертный",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "31",
+    "notes": "+4 +6"
+  },	
+  {
+    "id": 398,
+    "name": "Кантри",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "31",
+    "notes": "+4 +6"
+  },			
+  {
+    "id": 399,
+    "name": "Маткулес",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "31",
+    "notes": "+4 +6"
+  },		
+  {
+    "id": 400,
+    "name": "Пульезе",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "31",
+    "notes": "+4 +6"
+  },		
+  {
+    "id": 401,
+    "name": "Ржаной",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "31",
+    "notes": "+4 +6"
+  },	
+	{
+	"id": 402,
+	"name": "Столичный",
+	"shelfLifeHours": 12,
+	"originalText": "12 часов",
+	"category": "31",
+	"notes": ""
+	},
+	{
+	"id": 403,
+	"name": "Тартин",
+	"shelfLifeHours": 12,
+	"originalText": "12 часов",
+	"category": "31",
+	"notes": ""
+	},
+  {
+    "id": 404,
+    "name": "Чиабатта",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "31",
+    "notes": "+4 +6"
+  },			
+  {
+    "id": 405,
+    "name": "Чиабатта ржаная",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "31",
+    "notes": "+4 +6"
+  },		
+  {
+    "id": 406,
+    "name": "Александровский",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "31",
+    "notes": "+4 +6"
+  },		
+  {
+    "id": 407,
+    "name": "Хоккайдо",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "31",
+    "notes": "+4 +6"
+  },		
+  {
+    "id": 408,
+    "name": "Кукурузный",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "31",
+    "notes": "+4 +6"
+  },			
+  {
+    "id": 409,
+    "name": "Мини-багет",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "31",
+    "notes": "+4 +6"
+  },	
+  {
+    "id": 407,
+    "name": "Лимон",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "17",
+    "notes": "+4 +6"
+  },		
+  {
+    "id": 408,
+    "name": "Омлет",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "32",
+    "notes": "+4 +6"
+  },		
+  {
+    "id": 409,
+    "name": "Запеканка",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "32",
+    "notes": "+4 +6"
+  },		
+  {
+    "id": 410,
+    "name": "Сырники",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "32",
+    "notes": "+4 +6"
+  },		
+  {
+    "id": 411,
+    "name": "Каша рис",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "32",
+    "notes": "+4 +6"
+  },			
+  {
+    "id": 412,
+    "name": "Каша овсянка",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "32",
+    "notes": "+4 +6"
+  },		
+  {
+    "id": 415,
+    "name": "Снэк на круассане",
+    "shelfLifeHours": 8,
+    "originalText": "8 часов",
+    "category": "34",
+    "notes": "+4 +6"
+  },			
+  {
+    "id": 416,
+    "name": "Снэк на хлебе",
+    "shelfLifeHours": 8,
+    "originalText": "8 часов",
+    "category": "34",
+    "notes": "+4 +6"
+  },		
+  {
+    "id": 417,
+    "name": "Снэк на панини",
+    "shelfLifeHours": 8,
+    "originalText": "8 часов",
+    "category": "34",
+    "notes": "+4 +6"
+  },		
+  {
+    "id": 418,
+    "name": "Бульон курин",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "33",
+    "notes": "+4 +6"
+  },	
+	{
+	"id": 419,
+	"name": "Винегрет",
+	"shelfLifeHours": 12,
+	"originalText": "12 часов",
+	"category": "35",
+	"notes": ""
+	},
+	{
+	"id": 420,
+	"name": "Греческий",
+	"shelfLifeHours": 12,
+	"originalText": "12 часов",
+	"category": "35",
+	"notes": ""
+	},
+  {
+    "id": 421,
+    "name": "Оливье",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "35",
+    "notes": "+4 +6"
+  },			
+  {
+    "id": 422,
+    "name": "Цезарь",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "35",
+    "notes": "+4 +6"
+  },		
+  {
+    "id": 423,
+    "name": "Штрудель мак",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "28",
+    "notes": "+4 +6"
+  },		
+  {
+    "id": 424,
+    "name": "Штрудель яблоко",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "28",
+    "notes": "+4 +6"
+  },		
+  {
+    "id": 425,
+    "name": "Штрудель вишня",
+    "shelfLifeHours": 12,
+    "originalText": "12 часов",
+    "category": "28",
+    "notes": "+4 +6"
+  },
+	  {
+    "id": 426,
+    "name": "Торт фисташковый",
+    "shelfLifeHours": 2160,
+    "originalText": "90 суток",
+    "category": "6",
+    "notes": "+4 +6"
+  },
+	  {
+    "id": 427,
+    "name": "Торт фисташковый",
+    "shelfLifeHours": 48,
+    "originalText": "48 часов",
+    "category": "7",
+    "notes": "+4 +6"
+  }	
+	]

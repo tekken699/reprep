@@ -1,0 +1,67 @@
+[
+  {
+    "group": "КУХНЯ",
+    "subcategories": [
+      { "id": "1", "name": "Мясная гастрономия", "slug": "meat" },
+			{ "id": "20", "name": "Рыбная гастрономия", "slug": "meat" },
+      { "id": "3", "name": "Соуса на точке", "slug": "sauces" },
+			{ "id": "23", "name": "Покупные готовые соуса", "slug": "dirty_fridge" },
+      { "id": "8", "name": "Бакалея после вскрытия", "slug": "groceries" },
+			{ "id": "19", "name": "Молочные продукты и яйца", "slug": "dirty_fridge" },
+			{ "id": "22", "name": "Консервация", "slug": "dirty_fridge" },
+			{ "id": "24", "name": "Овощи и фрукты (Грязные)", "slug": "dirty_fridge" },
+			{ "id": "25", "name": "Овощи и фрукты (мытые, резаные)", "slug": "dirty_fridge" },
+			{ "id": "26", "name": "Орехи", "slug": "dirty_fridge" },
+			{ "id": "27", "name": "Порционно-перетареная продукция", "slug": "dirty_fridge" },
+			{ "id": "21", "name": "Прочее", "slug": "dirty_fridge" }
+
+			
+    ]
+  },
+  {
+    "group": "БАР",
+    "subcategories": [
+      { "id": "10", "name": "Сырье Бар", "slug": "bar_raw" },
+			{ "id": "16", "name": "Сыпучка", "slug": "pastries" },
+			{ "id": "17", "name": "Фрукты и Ягоды", "slug": "pastries" },
+			{ "id": "18", "name": "Молочная продукция", "slug": "pastries" }
+			
+			
+    ]
+  },
+  {
+    "group": "Кондитерка",
+    "subcategories": [
+			{ "id": "6", "name": "Торты целые", "slug": "cakes" },
+			{ "id": "7", "name": "Торты порц", "slug": "cakes" },
+			{ "id": "13", "name": "Пирожные", "slug": "pastries" },
+			{ "id": "14", "name": "Песочка", "slug": "pastries" },
+			{ "id": "15", "name": "Кексы и маффины", "slug": "pastries" }
+	
+    ]
+  },
+  {
+    "group": "Распродажа",
+    "subcategories": [
+			{ "id": "28", "name": "Сладкая слойка", "slug": "cakes" },
+			{ "id": "29", "name": "Сытная слойка", "slug": "cakes" },
+			{ "id": "30", "name": "Сдоба", "slug": "pastries" },
+			{ "id": "31", "name": "Хлеб", "slug": "pastries" }
+	
+    ]		
+
+  },
+  {
+    "group": "Кулинария",
+    "subcategories": [
+			{ "id": "32", "name": "Завтраки", "slug": "cakes" },
+			{ "id": "33", "name": "Обеды", "slug": "cakes" },
+			{ "id": "34", "name": "Сэндвичи", "slug": "pastries" },
+			{ "id": "35", "name": "Салаты", "slug": "pastries" }
+			
+	
+    ]		
+
+  }
+	
+]
